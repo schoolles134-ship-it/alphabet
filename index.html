@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn English with Fun! - Educational Resources for Kids</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================== GENERAL STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Marker Felt', 'Arial Rounded MT Bold', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffebf3 0%, #e6f7ff 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header-decor {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            color: #e74c3c;
+        }
+
+        .header-decor:nth-child(2) {
+            right: 20px;
+            left: auto;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #2c3e50;
+            text-shadow: 3px 3px 0px #f39c12, 6px 6px 0px #3498db;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #7f8c8d;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ==================== PRODUCT GRID ==================== */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==================== PRODUCT CARD ==================== */
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 4px solid #3498db;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 60px;
+            height: 60px;
+            background: #f39c12;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid #e74c3c;
+        }
+
+        .product-title {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .product-description {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            min-height: 80px;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .buy-button {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .buy-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+        }
+
+        /* ==================== MODAL STYLES ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 5px solid #f39c12;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #e74c3c;
+            transition: transform 0.2s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-image-container {
+            position: relative;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid #3498db;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            transition: all 0.2s ease;
+        }
+
+        .carousel-nav:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 10px;
+        }
+
+        .carousel-nav.next {
+            right: 10px;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .modal-description {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .modal-price {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .modal-buy-button {
+            background: linear-gradient(45deg, #27ae60, #229954);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .modal-buy-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.6);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .product-card {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                width: 95%;
+            }
+            
+            .modal-image {
+                height: 200px;
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <!-- Декоративные элементы в виде британских символов -->
+    <div class="header-decor bounce">🇬🇧</div>
+    <div class="header-decor bounce">🦁</div>
+    
+    <header>
+        <h1>Learn English with Fun!</h1>
+        <p class="subtitle">Fun and engaging English reading resources for children. British English curriculum designed by experienced educators.</p>
+    </header>
+
+    <!-- ==================== PRODUCT GRID ==================== -->
+    <!-- Здесь добавляем карточки товаров. Каждая карточка содержит:
+         - Изображение товара (можно заменить на свои)
+         - Название продукта
+         - Короткое описание
+         - Цену
+         - Кнопку "Buy Now" -->
+    <div class="products-container">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <img src="https://placehold.co/300x200/4ECDC4/FFFFFF?text=Alphabet+Fun" alt="Alphabet Fun" class="product-image">
+            <h3 class="product-title">Alphabet Adventure</h3>
+            <p class="product-description">Colorful alphabet cards with British animals and phonics guide for beginners.</p>
+            <div class="product-price">£12.99</div>
+            <button class="buy-button" onclick="openModal(0)">Buy Now</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <img src="https://placehold.co/300x200/FF6B6B/FFFFFF?text=Story+Time" alt="Story Time" class="product-image">
+            <h3 class="product-title">British Story Time</h3>
+            <p class="product-description">10 classic British children's stories with vocabulary builders and comprehension questions.</p>
+            <div class="product-price">£18.50</div>
+            <button class="buy-button" onclick="openModal(1)">Buy Now</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <img src="https://placehold.co/300x200/45B7D1/FFFFFF?text=Phonics+Play" alt="Phonics Play" class="product-image">
+            <h3 class="product-title">Phonics Play Pack</h3>
+            <p class="product-description">Interactive phonics games and worksheets for ages 4-7. Perfect for home learning.</p>
+            <div class="product-price">£15.75</div>
+            <button class="buy-button" onclick="openModal(2)">Buy Now</button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+            <img src="https://placehold.co/300x200/96CEB4/FFFFFF?text=Reading+Rockets" alt="Reading Rockets" class="product-image">
+            <h3 class="product-title">Reading Rockets</h3>
+            <p class="product-description">Step-by-step reading program with British cultural references and fun activities.</p>
+            <div class="product-price">£22.00</div>
+            <button class="buy-button" onclick="openModal(3)">Buy Now</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL WINDOW ==================== -->
+    <!-- Модальное окно для детального просмотра товара -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            
+            <!-- Контейнер для карусели изображений -->
+            <div class="modal-image-container">
+                <img src="" alt="" class="modal-image" id="modalImage">
+                <!-- Кнопки навигации карусели -->
+                <button class="carousel-nav prev" onclick="prevImage()">&#10094;</button>
+                <button class="carousel-nav next" onclick="nextImage()">&#10095;</button>
+            </div>
+            
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-price" id="modalPrice"></div>
+            <!-- Кнопка покупки в модальном окне -->
+            <button class="modal-buy-button" onclick="buyProduct()">Buy Now</button>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <p>© 2025 Learn English with Fun! • All rights reserved • British English Learning Resources</p>
+    </footer>
+
+    <script>
+        // ==================== PRODUCT DATA ====================
+        // Здесь хранятся данные о товарах. Можете добавлять новые товары по аналогии.
+        // Каждый товар содержит:
+        // - title: Название товара
+        // - shortDescription: Короткое описание (для карточки)
+        // - fullDescription: Полное описание (для модального окна)
+        // - price: Цена
+        // - images: Массив ссылок на изображения для карусели
+        const products = [
+            {
+                title: "Alphabet Adventure",
+                shortDescription: "Colorful alphabet cards with British animals and phonics guide for beginners.",
+                fullDescription: "Our Alphabet Adventure pack includes 26 beautifully illustrated cards featuring British animals and landmarks. Each card teaches letter sounds with authentic British pronunciation guides. Perfect for ages 3-6, this resource helps children learn phonics in a fun and engaging way.",
+                price: "£12.99",
+                images: [
+                    "https://placehold.co/600x400/4ECDC4/FFFFFF?text=Alphabet+Cards+1",
+                    "https://placehold.co/600x400/4ECDC4/FFFFFF?text=Alphabet+Cards+2",
+                    "https://placehold.co/600x400/4ECDC4/FFFFFF?text=Alphabet+Cards+3"
+                ]
+            },
+            {
+                title: "British Story Time",
+                shortDescription: "10 classic British children's stories with vocabulary builders and comprehension questions.",
+                fullDescription: "Dive into the magical world of British literature with our Story Time collection! Includes classics like 'The Very Hungry Caterpillar' and 'Winnie the Pooh' adapted for early readers, complete with vocabulary exercises and comprehension questions. Each story features British cultural references and beautiful illustrations.",
+                price: "£18.50",
+                images: [
+                    "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Story+Book+1",
+                    "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Story+Book+2",
+                    "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Story+Book+3"
+                ]
+            },
+            {
+                title: "Phonics Play Pack",
+                shortDescription: "Interactive phonics games and worksheets for ages 4-7. Perfect for home learning.",
+                fullDescription: "Make phonics fun with our interactive Play Pack! Includes matching games, sound sorting activities, and printable worksheets that follow the British curriculum. Designed by experienced teachers, this pack helps children master letter sounds and blending in an enjoyable way.",
+                price: "£15.75",
+                images: [
+                    "https://placehold.co/600x400/45B7D1/FFFFFF?text=Phonics+Game+1",
+                    "https://placehold.co/600x400/45B7D1/FFFFFF?text=Phonics+Game+2",
+                    "https://placehold.co/600x400/45B7D1/FFFFFF?text=Phonics+Game+3"
+                ]
+            },
+            {
+                title: "Reading Rockets",
+                shortDescription: "Step-by-step reading program with British cultural references and fun activities.",
+                fullDescription: "Blast off into reading with our Reading Rockets program! This comprehensive kit includes leveled readers, activity books, and reward charts. Children progress through different 'rocket levels' as they improve their reading skills, all while learning about British culture and traditions.",
+                price: "£22.00",
+                images: [
+                    "https://placehold.co/600x400/96CEB4/FFFFFF?text=Reading+Kit+1",
+                    "https://placehold.co/600x400/96CEB4/FFFFFF?text=Reading+Kit+2",
+                    "https://placehold.co/600x400/96CEB4/FFFFFF?text=Reading+Kit+3"
+                ]
+            }
+        ];
+
+        // ==================== MODAL FUNCTIONALITY ====================
+        let currentProductIndex = 0;
+        let currentImageIndex = 0;
+
+        // Открыть модальное окно с информацией о товаре
+        function openModal(productIndex) {
+            currentProductIndex = productIndex;
+            currentImageIndex = 0;
+            
+            // Заполнить модальное окно данными о товаре
+            document.getElementById('modalTitle').textContent = products[productIndex].title;
+            document.getElementById('modalDescription').textContent = products[productIndex].fullDescription;
+            document.getElementById('modalPrice').textContent = products[productIndex].price;
+            
+            // Установить первое изображение
+            updateModalImage();
+            
+            // Показать модальное окно
+            document.getElementById('modal').classList.add('active');
+        }
+
+        // Закрыть модальное окно
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Обновить изображение в модальном окне
+        function updateModalImage() {
+            const images = products[currentProductIndex].images;
+            document.getElementById('modalImage').src = images[currentImageIndex];
+            document.getElementById('modalImage').alt = products[currentProductIndex].title;
+        }
+
+        // Следующее изображение в карусели
+        function nextImage() {
+            const images = products[currentProductIndex].images;
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            updateModalImage();
+        }
+
+        // Предыдущее изображение в карусели
+        function prevImage() {
+            const images = products[currentProductIndex].images;
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            updateModalImage();
+        }
+
+        // Функция покупки - здесь вы можете добавить свою логику
+        function buyProduct() {
+            alert(`Thank you for your interest in "${products[currentProductIndex].title}"!\n\nIn the live version, this would redirect to your payment processor or contact form.`);
+            // Здесь вы можете добавить:
+            // - redirect на PayPal
+            // - открытие формы заказа
+            // - отправку email
+            // - интеграцию с вашей CRM системой
+            closeModal();
+        }
+
+        // ==================== CLOSE MODAL ON ESCAPE KEY ====================
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // ==================== CLOSE MODAL ON CLICK OUTSIDE ====================
+        document.getElementById('modal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
